@@ -1,6 +1,6 @@
 const listePlantes = document.getElementById("liste-plantes");
 
-export function renderPlants(plants) {
+export function renderPlants(plants, modifierPlante) {
     listePlantes.textContent = "";
     plants.forEach(plante => {
         const card = document.createElement("div");
@@ -12,6 +12,8 @@ export function renderPlants(plants) {
         const arrosage = document.createElement("p");
         const quantite = document.createElement("p");
         const prix = document.createElement("p");
+        const actions = document.createElement("div");
+        const modifierBtn = document.createElement("button");
         card.className = "bg-[#F4F3E9] rounded-2xl shadow-sm m-4 p-4 hover:shadow-md transition flex flex-col h-full";
         image.src = plante.image;
         image.className = "rounded-2xl w-full h-48 object-cover";
@@ -30,7 +32,15 @@ export function renderPlants(plants) {
         quantite.className = "text-xl font-medium  text-gray-700";
         prix.textContent = "Prix : " + plante.price + " DH";
         prix.className = "text-xl font-bold text-green-700";
-        card.append(image, nom, nomScientific, categorie, expo, arrosage, quantite, prix);
+        actions.className = "flex items-center gap-2 mt-auto pt-4 flex-wrap";
+        modifierBtn.textContent = "🖋️Modifier";
+        modifierBtn.type = "button";
+        modifierBtn.className = "bg-amber-950 rounded-2xl text-white p-4 hover:bg-amber-900 transition";
+        modifierBtn.addEventListener("click", () => {
+            modifierPlante(plante.id);
+        });
+        actions.append(modifierBtn);
+        card.append(image, nom, nomScientific, categorie, expo, arrosage, quantite, prix, actions);
         listePlantes.appendChild(card);
     });
 } 

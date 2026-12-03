@@ -21,13 +21,33 @@ const imageErreur = document.getElementById("image-erreur");
 const sectionAjouterPlante = document.getElementById("ajouter-plante");
 const lienAjouterPlante = document.querySelector('a[href="#ajouter-plante"]');
 const annulerAjout = document.getElementById("annuler-ajout");
+let idPlanteAModifier = null;
+const btnEnregistrer = document.getElementById("btn-enregistrer");
+const titreFormulaire = document.getElementById("titre-formulaire");
+
+function modifierPlante(id) {
+    const plante = plants.find(pl => pl.id === id);
+    if (!plante) {
+        return;
+    }
+    nomPlante.value = plante.name;
+    categoriePlante.value = plante.category;
+    expositionPlante.value = plante.exposition;
+    quantitePlante.value = plante.quantity;
+    prixPlante.value = plante.price;
+    imagePlante.value = plante.image;
+    idPlanteAModifier = id;
+    btnEnregistrer.textContent = "Enregistrer les modifications";
+    titreFormulaire.textContent = "Modifier une plante";
+    sectionAjouterPlante.classList.remove("hidden");
+}
 
 async function chargerPlantes() {
     try {
         const response =  await fetch("./plants.json");
         const data = await response.json();
         plants = data.plants;
-        renderPlants(plants);
+        renderPlants(plants, modifierPlante);
     }
     catch (error){
         console.log(error);
@@ -53,10 +73,18 @@ sidebarOverlay.addEventListener("click", () => {
 });
 
 lienAjouterPlante.addEventListener("click", () => {
+    idPlanteAModifier = null;
+    formPlante.reset();
+    titreFormulaire.textContent = "Ajouter une plante";
+    btnEnregistrer.textContent = "Ajouter";
     sectionAjouterPlante.classList.remove("hidden");
 });
 
 annulerAjout.addEventListener("click", () => {
+    formPlante.reset();
+    idPlanteAModifier = null;
+    titreFormulaire.textContent = "Ajouter une plante";
+    btnEnregistrer.textContent = "Ajouter";
     sectionAjouterPlante.classList.add("hidden");
 });
 
@@ -143,19 +171,32 @@ formPlante.addEventListener("submit", (event) => {
     if (!nomValide || !categorieValide || !expositionValide || !quantiteValide || !prixValide || !imageValide) {
         return;
     }
-    const newplant = {
-        id: Date.now(),
-        name: nomPlante.value,
-        scientificName: "",
-        category: categoriePlante.value,
-        exposition: expositionPlante.value,
-        watering: "",
-        quantity: Number(quantitePlante.value),
-        price: Number(prixPlante.value),
-        image: imagePlante.value
+    if (idPlanteAModifier === null) {
+        const newplant = {
+            id: Date.now(),
+            name: nomPlante.value,
+            scientificName: "",
+            category: categoriePlante.value,
+            exposition: expositionPlante.value,
+            watering: "",
+            quantity: Number(quantitePlante.value),
+            price: Number(prixPlante.value),
+            image: imagePlante.value
+        };
+        plants.push(newplant);
     }
-    plants.push(newplant);
-    renderPlants(plants);
+    else {
+        const plante = plants.find(pl => pl.id === idPlanteAModifier);
+        plante.name = nomPlante.value;
+        plante.category = categoriePlante.value;
+        plante.exposition = expositionPlante.value;
+        plante.quantity = Number(quantitePlante.value);
+        plante.price = Number(prixPlante.value);
+        plante.image = imagePlante.value;
+    }
+    renderPlants(plants, modifierPlante);
     formPlante.reset();
+    idPlanteAModifier = null;
+    btnEnregistrer.textContent = "Ajouter";
     sectionAjouterPlante.classList.add("hidden");
 })
