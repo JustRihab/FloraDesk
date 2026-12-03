@@ -17,10 +17,10 @@
                 <h1 class="text-2xl font-bold font-serif">FloraDesk</h1>
             </div>
             <nav class="flex flex-col gap-3">
-                <a href="#dashboard" class="rounded-xl p-3 font-semibold transition hover:bg-[#496D4C]">Tableau de bord</a>
-                <a href="#inventaire" class="rounded-xl p-3 font-semibold transition hover:bg-[#496D4C]">Inventaire</a>
-                <a href="#ajouter-plante" class="rounded-xl p-3 font-semibold transition hover:bg-[#496D4C]"> Ajouter une plante</a>
-                <a href="#meteo" class="rounded-xl p-3 font-semibold transition hover:bg-[#496D4C]">Météo</a>
+                <a href="#dashboard" class="rounded-xl p-3 font-semibold transition hover:bg-[#496D4C]">📊 Tableau de bord</a>
+                <a href="#inventaire" class="rounded-xl p-3 font-semibold transition hover:bg-[#496D4C]">🧮 Inventaire</a>
+                <a href="#ajouter-plante" class="rounded-xl p-3 font-semibold transition hover:bg-[#496D4C]">➕ Ajouter une plante</a>
+                <a href="#meteo" class="rounded-xl p-3 font-semibold transition hover:bg-[#496D4C]">🌦️ Météo</a>
             </nav>
         </aside>
         <div class="min-w-0 flex-1">
@@ -69,48 +69,6 @@
                     <div id="liste-plantes" class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 pb-12" aria-live="polite"></div>
                     <p id="message-vide" class="hidden mt-5 text-center text-gray-500">Aucune plante trouvée.</p>
                 </section>
-                <section id="ajouter-plante" class="hidden fixed inset-0 bg-black/50 z-50 p-4 overflow-y-auto">
-                    <div class="mx-auto mt-10 max-w-2xl rounded-2xl bg-white p-6 shadow-lg">
-                        <h2 class="text-xl font-bold text-[#355E3B]">Ajouter une plante</h2>
-                        <p class="mt-1 text-sm text-gray-500">Remplissez les informations de la plante.</p>
-                        <form id="form-plante" class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2" novalidate>
-                            <div>
-                                <label for="nom-plante" class="mb-2 block text-sm font-medium">Nom de la plante</label>
-                                <input type="text" id="nom-plante" class="w-full rounded-lg border border-gray-300 p-3 outline-none focus:ring-2 focus:ring-[#78966B]" aria-invalid="false" aria-describedby="nom-erreur" required>
-                                <p id="nom-erreur" class="mt-1 text-sm text-red-700"></p>
-                            </div>
-                            <div>
-                                <label for="categorie-plante" class="mb-2 block text-sm font-medium">Catégorie</label>
-                                <input type="text" id="categorie-plante" class="w-full rounded-lg border border-gray-300 p-3 outline-none focus:ring-2 focus:ring-[#78966B]" aria-invalid="false" aria-describedby="categorie-erreur" required>
-                                <p id="categorie-erreur" class="mt-1 text-sm text-red-700"></p>
-                            </div>
-                            <div>
-                                <label for="exposition-plante" class="mb-2 block text-sm font-medium">Exposition</label>
-                                <input type="text" id="exposition-plante" class="w-full rounded-lg border border-gray-300 p-3 outline-none focus:ring-2 focus:ring-[#78966B]" aria-invalid="false" aria-describedby="exposition-erreur" required>
-                                <p id="exposition-erreur" class="mt-1 text-sm text-red-700"></p>
-                            </div>
-                            <div>
-                                <label for="quantite-plante" class="mb-2 block text-sm font-medium">Quantité</label>
-                                <input type="number" id="quantite-plante" min="0" step="1" class="w-full rounded-lg border border-gray-300 p-3 outline-none focus:ring-2 focus:ring-[#78966B]" aria-invalid="false" aria-describedby="quantite-erreur" required>
-                                <p id="quantite-erreur" class="mt-1 text-sm text-red-700"></p>
-                            </div>
-                            <div>
-                                <label for="prix-plante" class="mb-2 block text-sm font-medium">Prix unitaire (DH)</label>
-                                <input type="number" id="prix-plante" min="0" step="0.01" class="w-full rounded-lg border border-gray-300 p-3 outline-none focus:ring-2 focus:ring-[#78966B]" aria-invalid="false" aria-describedby="prix-erreur" required>
-                                <p id="prix-erreur" class="mt-1 text-sm text-red-700"></p>
-                            </div>
-                            <div>
-                                <label for="image-plante" class="mb-2 block text-sm font-medium">Image URL (optionnelle)</label>
-                                <input type="url" id="image-plante" class="w-full rounded-lg border border-gray-300 p-3 outline-none focus:ring-2 focus:ring-[#78966B]" aria-invalid="false" aria-describedby="image-erreur">
-                                <p id="image-erreur" class="mt-1 text-sm text-red-700"></p>
-                            </div>
-                            <div class="flex justify-end gap-3 mt-6 md:col-span-2">
-                                <button type="submit"  class="rounded-lg bg-[#355E3B] px-5 font-semibold text-white transition hover:bg-[#496D4C] md:col-span-2">Ajouter</button>
-                                <button type="button" id="annuler-ajout" class="rounded-xl border border-gray-300 px-5 py-2 text-gray-700 hover:bg-gray-100">Annuler</button>
-                            </div>
-                        </form>
-                    </div>
-                </section>
                 <!-- Météo -->
                 <section id="meteo" class="rounded-xl bg-white p-5 shadow-sm">
                     <h2 class="text-xl font-bold text-[#355E3B]">Météo agricole</h2>
@@ -129,6 +87,48 @@
             </main>
         </div>
     </div>
+    <section id="ajouter-plante" class="hidden fixed inset-0 bg-black/50 z-50 p-4 overflow-y-auto">
+        <div class="mx-auto mt-10 max-w-2xl rounded-2xl bg-white p-6 shadow-lg">
+            <h2 id="titre-formulaire" class="text-xl font-bold text-[#355E3B]">Ajouter une plante</h2>
+            <p class="mt-1 text-sm text-gray-500">Remplissez les informations de la plante.</p>
+            <form id="form-plante" class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2" novalidate>
+                <div>
+                    <label for="nom-plante" class="mb-2 block text-sm font-medium">Nom de la plante</label>
+                    <input type="text" id="nom-plante" class="w-full rounded-lg border border-gray-300 p-3 outline-none focus:ring-2 focus:ring-[#78966B]" aria-invalid="false" aria-describedby="nom-erreur" required>
+                    <p id="nom-erreur" class="mt-1 text-sm text-red-700"></p>
+                </div>
+                <div>
+                    <label for="categorie-plante" class="mb-2 block text-sm font-medium">Catégorie</label>
+                    <input type="text" id="categorie-plante" class="w-full rounded-lg border border-gray-300 p-3 outline-none focus:ring-2 focus:ring-[#78966B]" aria-invalid="false" aria-describedby="categorie-erreur" required>
+                    <p id="categorie-erreur" class="mt-1 text-sm text-red-700"></p>
+                </div>
+                <div>
+                    <label for="exposition-plante" class="mb-2 block text-sm font-medium">Exposition</label>
+                    <input type="text" id="exposition-plante" class="w-full rounded-lg border border-gray-300 p-3 outline-none focus:ring-2 focus:ring-[#78966B]" aria-invalid="false" aria-describedby="exposition-erreur" required>
+                    <p id="exposition-erreur" class="mt-1 text-sm text-red-700"></p>
+                </div>
+                <div>
+                    <label for="quantite-plante" class="mb-2 block text-sm font-medium">Quantité</label>
+                    <input type="number" id="quantite-plante" min="0" step="1" class="w-full rounded-lg border border-gray-300 p-3 outline-none focus:ring-2 focus:ring-[#78966B]" aria-invalid="false" aria-describedby="quantite-erreur" required>
+                    <p id="quantite-erreur" class="mt-1 text-sm text-red-700"></p>
+                </div>
+                <div>
+                    <label for="prix-plante" class="mb-2 block text-sm font-medium">Prix unitaire (DH)</label>
+                    <input type="number" id="prix-plante" min="0" step="0.01" class="w-full rounded-lg border border-gray-300 p-3 outline-none focus:ring-2 focus:ring-[#78966B]" aria-invalid="false" aria-describedby="prix-erreur" required>
+                    <p id="prix-erreur" class="mt-1 text-sm text-red-700"></p>
+                </div>
+                <div>
+                    <label for="image-plante" class="mb-2 block text-sm font-medium">Image URL (optionnelle)</label>
+                    <input type="url" id="image-plante" class="w-full rounded-lg border border-gray-300 p-3 outline-none focus:ring-2 focus:ring-[#78966B]" aria-invalid="false" aria-describedby="image-erreur">
+                    <p id="image-erreur" class="mt-1 text-sm text-red-700"></p>
+                </div>
+                <div class="flex justify-end gap-3 mt-6 md:col-span-2">
+                    <button type="submit" id="btn-enregistrer" class="rounded-lg bg-[#355E3B] px-5 font-semibold text-white transition hover:bg-[#496D4C] md:col-span-2">Ajouter</button>
+                    <button type="button" id="annuler-ajout" class="rounded-xl border border-gray-300 px-5 py-2 text-gray-700 hover:bg-gray-100">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </section>
     <script type="module" src="js/main.js"></script>
 </body>
 </html>
