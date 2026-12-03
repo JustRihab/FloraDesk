@@ -1,0 +1,161 @@
+import { renderPlants } from "./render.js";
+import { validerNom, validerCategorie, validerExposition, validerQuantite,validerPrix, validerImage  } from "./validation.js";
+
+const sidebarOverlay = document.getElementById("sidebar-overlay");
+const sideBar = document.getElementById("sidebar");
+const menuBtn = document.getElementById("menu-btn");
+let plants = []; 
+const formPlante = document.getElementById("form-plante");
+const nomPlante = document.getElementById("nom-plante");
+const categoriePlante = document.getElementById("categorie-plante");
+const expositionPlante = document.getElementById("exposition-plante");
+const quantitePlante = document.getElementById("quantite-plante");
+const prixPlante = document.getElementById("prix-plante");
+const imagePlante = document.getElementById("image-plante");
+const nomErreur = document.getElementById("nom-erreur");
+const categorieErreur = document.getElementById("categorie-erreur");
+const expositionErreur = document.getElementById("exposition-erreur");
+const quantiteErreur = document.getElementById("quantite-erreur");
+const prixErreur = document.getElementById("prix-erreur");
+const imageErreur = document.getElementById("image-erreur");
+const sectionAjouterPlante = document.getElementById("ajouter-plante");
+const lienAjouterPlante = document.querySelector('a[href="#ajouter-plante"]');
+const annulerAjout = document.getElementById("annuler-ajout");
+
+async function chargerPlantes() {
+    try {
+        const response =  await fetch("./plants.json");
+        const data = await response.json();
+        plants = data.plants;
+        renderPlants(plants);
+    }
+    catch (error){
+        console.log(error);
+    }
+}
+chargerPlantes();
+
+menuBtn.addEventListener("click", () => {
+    sideBar.classList.toggle("-translate-x-full");
+    sidebarOverlay.classList.toggle("hidden");
+    if (sideBar.classList.contains("-translate-x-full")) {
+        menuBtn.textContent = "☰";
+    }
+    else {
+        menuBtn.textContent = "✕";
+    }
+});
+
+sidebarOverlay.addEventListener("click", () => {
+    sideBar.classList.add("-translate-x-full");
+    sidebarOverlay.classList.add("hidden");
+    menuBtn.textContent = "☰";
+});
+
+lienAjouterPlante.addEventListener("click", () => {
+    sectionAjouterPlante.classList.remove("hidden");
+});
+
+annulerAjout.addEventListener("click", () => {
+    sectionAjouterPlante.classList.add("hidden");
+});
+
+nomPlante.addEventListener("input", () => {
+    if (validerNom(nomPlante.value)) {
+        nomErreur.textContent = "";
+        nomPlante.setAttribute("aria-invalid", "false");
+    }
+    else {
+        nomErreur.textContent = "Veuillez saisir un nom valide (2 caractères minimum).";
+        nomPlante.setAttribute("aria-invalid", "true");
+    }
+});
+
+categoriePlante.addEventListener("input", () => {
+    if (validerCategorie(categoriePlante.value)) {
+        categorieErreur.textContent = "";
+        categoriePlante.setAttribute("aria-invalid", "false");
+    }
+    else {
+        categorieErreur.textContent = "Veuillez saisir une catégorie.";
+        categoriePlante.setAttribute("aria-invalid", "true");
+    }
+});
+
+expositionPlante.addEventListener("input", () => {
+    if (validerExposition(expositionPlante.value)) {
+        expositionErreur.textContent = "";
+        expositionPlante.setAttribute("aria-invalid", "false");
+    }
+    else {
+        expositionErreur.textContent = "Veuillez renseigner une exposition.";
+        expositionPlante.setAttribute("aria-invalid", "true");
+    }
+});
+
+quantitePlante.addEventListener("input", () => {
+    if (validerQuantite(quantitePlante.value)) {
+        quantiteErreur.textContent = "";
+        quantitePlante.setAttribute("aria-invalid", "false");
+    }
+    else {
+        quantiteErreur.textContent = "Veuillez saisir une quantité entière positive ou nulle.";
+        quantitePlante.setAttribute("aria-invalid", "true");
+    }
+});
+
+prixPlante.addEventListener("input", () => {
+    if (validerPrix(prixPlante.value)) {
+        prixErreur.textContent = "";
+        prixPlante.setAttribute("aria-invalid", "false");
+    }
+    else {
+        prixErreur.textContent = "Veuillez saisir un prix supérieur à 0.";
+        prixPlante.setAttribute("aria-invalid", "true");
+    }
+});
+
+imagePlante.addEventListener("input", () => {
+    if (validerImage(imagePlante.value)) {
+        imageErreur.textContent = "";
+        imagePlante.setAttribute("aria-invalid", "false");
+    }
+    else {
+        imageErreur.textContent = "Veuillez saisir une URL valide.";
+        imagePlante.setAttribute("aria-invalid", "true");
+    }
+});
+
+formPlante.addEventListener("submit", (event) => {
+    event.preventDefault();
+    nomPlante.dispatchEvent(new Event("input"));
+    categoriePlante.dispatchEvent(new Event("input"));
+    expositionPlante.dispatchEvent(new Event("input"));
+    quantitePlante.dispatchEvent(new Event("input"));
+    prixPlante.dispatchEvent(new Event("input"));
+    imagePlante.dispatchEvent(new Event("input"));
+    const nomValide = validerNom(nomPlante.value);
+    const categorieValide = validerCategorie(categoriePlante.value);
+    const expositionValide = validerExposition(expositionPlante.value);
+    const quantiteValide = validerQuantite(quantitePlante.value);
+    const prixValide = validerPrix(prixPlante.value);
+    const imageValide = validerImage(imagePlante.value);
+    if (!nomValide || !categorieValide || !expositionValide || !quantiteValide || !prixValide || !imageValide) {
+        return;
+    }
+    const newplant = {
+        id: Date.now(),
+        name: nomPlante.value,
+        scientificName: "",
+        category: categoriePlante.value,
+        exposition: expositionPlante.value,
+        watering: "",
+        quantity: Number(quantitePlante.value),
+        price: Number(prixPlante.value),
+        image: imagePlante.value
+    }
+    plants.push(newplant);
+    renderPlants(plants);
+    formPlante.reset();
+    sectionAjouterPlante.classList.add("hidden");
+})
