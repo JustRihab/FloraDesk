@@ -1,6 +1,6 @@
 const listePlantes = document.getElementById("liste-plantes");
 
-export function renderPlants(plants, modifierPlante, supprimerPlante) {
+export function renderPlants(plants, modifierPlante) {
     listePlantes.textContent = "";
     plants.forEach(plante => {
         const card = document.createElement("div");
@@ -14,7 +14,6 @@ export function renderPlants(plants, modifierPlante, supprimerPlante) {
         const prix = document.createElement("p");
         const actions = document.createElement("div");
         const modifierBtn = document.createElement("button");
-        const supprimerBtn = document.createElement("button");
         card.className = "bg-[#F4F3E9] rounded-2xl shadow-sm m-4 p-4 hover:shadow-md transition flex flex-col h-full";
         image.src = plante.image;
         image.className = "rounded-2xl w-full h-48 object-cover";
@@ -37,16 +36,10 @@ export function renderPlants(plants, modifierPlante, supprimerPlante) {
         modifierBtn.textContent = "🖋️Modifier";
         modifierBtn.type = "button";
         modifierBtn.className = "bg-amber-950 rounded-2xl text-white p-4 hover:bg-amber-900 transition";
-        supprimerBtn.textContent = "🗑️Supprimer";
-        supprimerBtn.type = "button";
-        supprimerBtn.className = "bg-red-700 rounded-2xl text-white p-4 hover:bg-red-600 transition";
         modifierBtn.addEventListener("click", () => {
             modifierPlante(plante.id);
         });
-        supprimerBtn.addEventListener("click", () => {
-            supprimerPlante(plante.id);
-        });
-        actions.append(modifierBtn, supprimerBtn);
+        actions.append(modifierBtn);
         card.append(image, nom, nomScientific, categorie, expo, arrosage, quantite, prix, actions);
         listePlantes.appendChild(card);
     });

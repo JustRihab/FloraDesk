@@ -42,20 +42,12 @@ function modifierPlante(id) {
     sectionAjouterPlante.classList.remove("hidden");
 }
 
-function supprimerPlante(id) {
-    const reponse = confirm("Voulez-vous vraiment supprimer cette plante ?");
-    if (reponse) {
-        plants = plants.filter(pl => pl.id !== id);
-        renderPlants(plants, modifierPlante, supprimerPlante);
-    }
-}
-
 async function chargerPlantes() {
     try {
         const response =  await fetch("./plants.json");
         const data = await response.json();
         plants = data.plants;
-        renderPlants(plants, modifierPlante, supprimerPlante);
+        renderPlants(plants, modifierPlante);
     }
     catch (error){
         console.log(error);
@@ -202,9 +194,9 @@ formPlante.addEventListener("submit", (event) => {
         plante.price = Number(prixPlante.value);
         plante.image = imagePlante.value;
     }
-    renderPlants(plants, modifierPlante, supprimerPlante);
+    renderPlants(plants, modifierPlante);
     formPlante.reset();
     idPlanteAModifier = null;
     btnEnregistrer.textContent = "Ajouter";
     sectionAjouterPlante.classList.add("hidden");
-});
+})
