@@ -29,6 +29,50 @@ const titreFormulaire = document.getElementById("titre-formulaire");
 const villeMeteo = document.getElementById("ville-meteo");
 const btnRechercherMeteo = document.getElementById("rechercher-meteo");
 const resultatMeteo = document.getElementById("resultat-meteo");
+const recherchePlante = document.getElementById("recherche-plante");
+const filtreCategorie = document.getElementById("filtre-categorie");
+const triPlantes = document.getElementById("tri-plantes");
+const messageVide = document.getElementById("message-vide");
+
+function afficherPlantes(plants) {
+    renderPlants(plants, modifierPlante, supprimerPlante);
+    if (plants.length === 0) {
+        messageVide.classList.remove("hidden");
+    }
+    else {
+        messageVide.classList.add("hidden");
+    }
+}
+
+function filtrerEtTrierPlantes() {
+    const texte = recherchePlante.value.toLowerCase();
+    const categorie = filtreCategorie.value;
+    const tri = triPlantes.value;
+    let resultat = plants.filter(plante => {
+        return plante.name.toLowerCase().includes(texte) || (plante.scientificName || "").toLowerCase().includes(texte);
+    });
+    if (categorie !== "") {
+        resultat = resultat.filter(plante => {
+            return plante.category === categorie;
+        });
+    }
+    if (tri === "nom-asc") {
+        resultat.sort((a, b) => a.name.localeCompare(b.name));
+    }
+    else if (tri === "nom-desc") {
+        resultat.sort((a, b) => b.name.localeCompare(a.name));
+    }
+    else if (tri === "prix-asc") {
+        resultat.sort((a, b) => a.price - b.price);
+    }
+    else if (tri === "prix-desc") {
+        resultat.sort((a, b) => b.price - a.price);
+    }
+    else if (tri === "quantite") {
+        resultat.sort((a, b) => a.quantity - b.quantity);
+    }
+    afficherPlantes(resultat);
+}
 
 function modifierPlante(id) {
     const plante = plants.find(pl => pl.id === id);
@@ -52,7 +96,7 @@ function supprimerPlante(id) {
     if (reponse) {
         plants = plants.filter(pl => pl.id !== id);
         renderDashboard(plants);
-        renderPlants(plants, modifierPlante, supprimerPlante);
+        filtrerEtTrierPlantes();
     }
 }
 
@@ -62,7 +106,7 @@ async function chargerPlantes() {
         const data = await response.json();
         plants = data.plants;
         renderDashboard(plants);
-        renderPlants(plants, modifierPlante, supprimerPlante);
+        filtrerEtTrierPlantes();
     }
     catch (error){
         console.log(error);
@@ -210,7 +254,7 @@ formPlante.addEventListener("submit", (event) => {
         plante.image = imagePlante.value;
     }
     renderDashboard(plants);
-    renderPlants(plants, modifierPlante, supprimerPlante);
+    filtrerEtTrierPlantes();
     formPlante.reset();
     idPlanteAModifier = null;
     btnEnregistrer.textContent = "Ajouter";
@@ -244,3 +288,7 @@ btnRechercherMeteo.addEventListener("click", async () => {
         resultatMeteo.innerHTML = `<p class="text-center text-red-700">${error.message}</p>`;
     } 
 }); 
+
+recherchePlante.addEventListener("input", filtrerEtTrierPlantes);
+filtreCategorie.addEventListener("change", filtrerEtTrierPlantes);
+triPlantes.addEventListener("change", filtrerEtTrierPlantes);
