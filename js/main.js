@@ -1,6 +1,7 @@
 import { renderPlants } from "./render.js";
 import { validerNom, validerCategorie, validerExposition, validerQuantite,validerPrix, validerImage  } from "./validation.js";
 import { renderDashboard } from "./dashboard.js";
+import { chercherVille, chercherMeteo } from "./weather.js";
 
 const sidebarOverlay = document.getElementById("sidebar-overlay");
 const sideBar = document.getElementById("sidebar");
@@ -25,6 +26,9 @@ const annulerAjout = document.getElementById("annuler-ajout");
 let idPlanteAModifier = null;
 const btnEnregistrer = document.getElementById("btn-enregistrer");
 const titreFormulaire = document.getElementById("titre-formulaire");
+const villeMeteo = document.getElementById("ville-meteo");
+const btnRechercherMeteo = document.getElementById("rechercher-meteo");
+const resultatMeteo = document.getElementById("resultat-meteo");
 
 function modifierPlante(id) {
     const plante = plants.find(pl => pl.id === id);
@@ -110,7 +114,7 @@ nomPlante.addEventListener("input", () => {
     }
 });
 
-categoriePlante.addEventListener("input", () => {
+categoriePlante.addEventListener("change", () => {
     if (validerCategorie(categoriePlante.value)) {
         categorieErreur.textContent = "";
         categoriePlante.setAttribute("aria-invalid", "false");
@@ -168,7 +172,7 @@ imagePlante.addEventListener("input", () => {
 formPlante.addEventListener("submit", (event) => {
     event.preventDefault();
     nomPlante.dispatchEvent(new Event("input"));
-    categoriePlante.dispatchEvent(new Event("input"));
+    categoriePlante.dispatchEvent(new Event("change"));
     expositionPlante.dispatchEvent(new Event("input"));
     quantitePlante.dispatchEvent(new Event("input"));
     prixPlante.dispatchEvent(new Event("input"));
@@ -212,3 +216,31 @@ formPlante.addEventListener("submit", (event) => {
     btnEnregistrer.textContent = "Ajouter";
     sectionAjouterPlante.classList.add("hidden");
 });
+
+btnRechercherMeteo.addEventListener("click", async () => {
+    resultatMeteo.innerHTML = `<p class="text-center text-blue-700">🔃 Chargement de la météo...</p>`;
+    try {
+        const ville = await chercherVille(villeMeteo.value);
+        const meteo = await chercherMeteo(ville.latitude, ville.longitude);
+        let conseil = "";
+        if (meteo.precipitation > 0) {
+            conseil = "Des précipitations sont en cours. Réduisez l'arrosage extérieur.";
+        }
+        else if (meteo.temperature_2m >= 30) {
+            conseil = "Forte chaleur. Surveillez les besoins en eau des plantes.";
+        }
+        else {
+            conseil = "Conditions modérées. Adaptez l'arrosage selon les besoins des plantes.";
+        }
+        resultatMeteo.innerHTML = `<div class="flex flex-col">
+                                     <h2 class="text-2xl font-bold text-green-800">Météo pour ${ville.name}, ${ville.country}</h2>
+                                     <p class="text-xl font-semibold">Température 🌡️: ${meteo.temperature_2m} °C</p>
+                                     <p class="text-xl font-semibold">Précipitations 🌧️: ${meteo.precipitation} mm</p>
+                                     <p class="text-xl font-semibold">Vitesse du vent 🍃: ${meteo.wind_speed_10m} km/h</p>
+                                     <p class="text-xl text-green-700 font-semibold">Conseil ✨: ${conseil}</p>
+                                 </div>`;
+    }  
+    catch (error) {
+        resultatMeteo.innerHTML = `<p class="text-center text-red-700">${error.message}</p>`;
+    } 
+}); 

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -9,9 +8,9 @@
     <title>FloraDesk - Gestion de pépinière</title>
 </head>
 <body class="min-h-screen bg-[#F4F3E9] text-[#263B2A]">
-    <div class="flex min-h-screen">
+    <div class="min-h-screen md:pl-64">
         <div id="sidebar-overlay" class="hidden fixed inset-0 z-40 bg-black/40 md:hidden h-screen"></div>
-        <aside id="sidebar" class="fixed md:sticky left-0 top-0 z-50 min-h-screen w-64 -translate-x-full bg-[#355E3B] p-5 text-white transition-transform duration-300 overflow-y-auto shrink-0 md:translate-x-0">
+        <aside id="sidebar" class="fixed left-0 top-0 z-50 h-screen w-64 -translate-x-full bg-[#355E3B] p-5 text-white transition-transform duration-300 overflow-y-auto shrink-0 md:translate-x-0">
             <div class="mb-10 flex items-center gap-2">
                 <span class="text-3xl">🌿</span>
                 <h1 class="text-2xl font-bold font-serif">FloraDesk</h1>
@@ -23,11 +22,11 @@
                 <a href="#meteo" class="rounded-xl p-3 font-semibold transition hover:bg-[#496D4C]">🌦️ Météo</a>
             </nav>
         </aside>
-        <div class="min-w-0 flex-1">
-            <header class="flex items-center gap-4 px-4 py-4 md:px-6">
+        <div class="min-w-0">
+            <header class="flex items-center gap-4 px-4 py-4 mt-4 md:px-6">
                 <button id="menu-btn" class="rounded-lg p-2 text-2xl hover:bg-[#DCE8D2] md:hidden" aria-label="Ouvrir le menu">☰</button>
                 <div>
-                    <h2 class="text-xl font-bold text-[#355E3B]">Gestion de pépinière</h2>
+                    <h2 class="text-3xl font-bold text-[#355E3B]">Gestion de pépinière</h2>
                     <p class="text-sm text-gray-500">Gérez vos plantes et votre stock.</p>
                 </div>
             </header>
@@ -36,15 +35,15 @@
                     <h2 class="text-2xl font-bold text-[#355E3B]">Tableau de bord</h2>
                     <p class="mt-1 text-gray-600">Vue générale de votre pépinière.</p>
                     <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                        <article class="rounded-xl bg-white p-5 shadow-sm">
+                        <article class="rounded-xl bg-white p-5 shadow-sm hover:shadow-lg transition">
                             <p class="text-sm text-gray-500">Nombre de références</p>
                             <p id="total-references" class="mt-2 text-3xl font-bold text-[#355E3B]">0</p>
                         </article>
-                        <article class="rounded-xl bg-white p-5 shadow-sm">
+                        <article class="rounded-xl bg-white p-5 shadow-sm hover:shadow-lg transition">
                             <p class="text-sm text-gray-500">Total des unités en stock</p>
                             <p id="total-stock" class="mt-2 text-3xl font-bold text-[#355E3B]">0</p>
                         </article>
-                        <article class="rounded-xl bg-white p-5 shadow-sm sm:col-span-2 lg:col-span-1">
+                        <article class="rounded-xl bg-white p-5 shadow-sm hover:shadow-lg transition sm:col-span-2 lg:col-span-1">
                             <p class="text-sm text-gray-500">Valeur totale du stock</p>
                             <p id="valeur-stock" class="mt-2 text-3xl font-bold text-[#355E3B]">0 DH</p>
                         </article>
@@ -56,6 +55,11 @@
                         <input type="search" id="recherche-plante" placeholder="Rechercher une plante..." class="w-full rounded-lg border border-gray-300 p-3 outline-none focus:ring-2 focus:ring-[#78966B] md:flex-1" aria-label="Rechercher une plante par son nom">
                         <select id="filtre-categorie" class="rounded-lg border border-gray-300 p-3 outline-none focus:ring-2 focus:ring-[#78966B]" aria-label="Filtrer les plantes par catégorie">
                             <option value="">Toutes les catégories</option>
+                            <option value="Plante d'intérieur">Plante d'intérieur</option>
+                            <option value="Aromatique">Aromatique</option>
+                            <option value="Arbre fruitier">Arbre fruitier</option>
+                            <option value="Succulente">Succulente</option>
+                            <option value="Plante ornementale">Plante ornementale</option>
                         </select>
                         <select id="tri-plantes" class="rounded-lg border border-gray-300 p-3 outline-none focus:ring-2 focus:ring-[#78966B]" aria-label="Trier les plantes">
                             <option value="">Trier par</option>
@@ -69,7 +73,6 @@
                     <div id="liste-plantes" class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 pb-12" aria-live="polite"></div>
                     <p id="message-vide" class="hidden mt-5 text-center text-gray-500">Aucune plante trouvée.</p>
                 </section>
-                <!-- Météo -->
                 <section id="meteo" class="rounded-xl bg-white p-5 shadow-sm">
                     <h2 class="text-xl font-bold text-[#355E3B]">Météo agricole</h2>
                     <p class="mt-1 text-sm text-gray-500">Consultez les conditions météorologiques de votre ville.</p>
@@ -77,8 +80,7 @@
                         <input type="text" id="ville-meteo" placeholder="Entrez le nom de la ville" class="w-full rounded-lg border border-gray-300 p-3 outline-none focus:ring-2 focus:ring-[#78966B] sm:flex-1" aria-label="Nom de la ville pour consulter la méteo">
                         <button id="rechercher-meteo" type="button" class="rounded-lg bg-[#355E3B] px-5 py-3 font-semibold text-white hover:bg-[#496D4C]">Rechercher</button>
                     </div>
-                    <!-- Résultat météo -->
-                    <div id="resultat-meteo" class="mt-5" aria-live="polite">
+                    <div id="resultat-meteo" class="mt-5 whitespace-pre-line" aria-live="polite">
                     </div>
                 </section>
                 <footer class="mt-10 text-white">
@@ -99,7 +101,14 @@
                 </div>
                 <div>
                     <label for="categorie-plante" class="mb-2 block text-sm font-medium">Catégorie</label>
-                    <input type="text" id="categorie-plante" class="w-full rounded-lg border border-gray-300 p-3 outline-none focus:ring-2 focus:ring-[#78966B]" aria-invalid="false" aria-describedby="categorie-erreur" required>
+                    <select name="categorie-plante" id="categorie-plante" class="w-full rounded-lg border border-gray-300 p-3 outline-none focus:ring-2 focus:ring-[#78966B]" aria-invalid="false" aria-describedby="categorie-erreur" required>
+                        <option value="">Toutes les catégories</option>
+                            <option value="Plante d'intérieur">Plante d'intérieur</option>
+                            <option value="Aromatique">Aromatique</option>
+                            <option value="Arbre fruitier">Arbre fruitier</option>
+                            <option value="Succulente">Succulente</option>
+                            <option value="Plante ornementale">Plante ornementale</option>
+                    </select>
                     <p id="categorie-erreur" class="mt-1 text-sm text-red-700"></p>
                 </div>
                 <div>
