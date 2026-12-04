@@ -1,5 +1,6 @@
 import { renderPlants } from "./render.js";
 import { validerNom, validerCategorie, validerExposition, validerQuantite,validerPrix, validerImage  } from "./validation.js";
+import { renderDashboard } from "./dashboard.js";
 
 const sidebarOverlay = document.getElementById("sidebar-overlay");
 const sideBar = document.getElementById("sidebar");
@@ -46,6 +47,7 @@ function supprimerPlante(id) {
     const reponse = confirm("Voulez-vous vraiment supprimer cette plante ?");
     if (reponse) {
         plants = plants.filter(pl => pl.id !== id);
+        renderDashboard(plants);
         renderPlants(plants, modifierPlante, supprimerPlante);
     }
 }
@@ -55,6 +57,7 @@ async function chargerPlantes() {
         const response =  await fetch("./plants.json");
         const data = await response.json();
         plants = data.plants;
+        renderDashboard(plants);
         renderPlants(plants, modifierPlante, supprimerPlante);
     }
     catch (error){
@@ -202,6 +205,7 @@ formPlante.addEventListener("submit", (event) => {
         plante.price = Number(prixPlante.value);
         plante.image = imagePlante.value;
     }
+    renderDashboard(plants);
     renderPlants(plants, modifierPlante, supprimerPlante);
     formPlante.reset();
     idPlanteAModifier = null;

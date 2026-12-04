@@ -15,6 +15,7 @@ export function renderPlants(plants, modifierPlante, supprimerPlante) {
         const actions = document.createElement("div");
         const modifierBtn = document.createElement("button");
         const supprimerBtn = document.createElement("button");
+        const badgeStock = document.createElement("p");
         card.className = "bg-[#F4F3E9] rounded-2xl shadow-sm m-4 p-4 hover:shadow-md transition flex flex-col h-full";
         image.src = plante.image;
         image.className = "rounded-2xl w-full h-48 object-cover";
@@ -40,6 +41,15 @@ export function renderPlants(plants, modifierPlante, supprimerPlante) {
         supprimerBtn.textContent = "🗑️Supprimer";
         supprimerBtn.type = "button";
         supprimerBtn.className = "bg-red-700 rounded-2xl text-white p-4 hover:bg-red-600 transition";
+        if (plante.quantity <= 5) {
+            badgeStock.textContent = "Stock critique";
+            badgeStock.className = "bg-red-100 text-red-700 border border-red-200 rounded-full py-1 px-3 text-sm font-semibold w-fit mt-4";
+        }
+        else {
+            badgeStock.textContent = "Stock normal";
+            badgeStock.className = "bg-green-100 text-green-700 border border-green-200 rounded-full py-1 px-3 text-sm font-semibold w-fit mt-4";
+            
+        }
         modifierBtn.addEventListener("click", () => {
             modifierPlante(plante.id);
         });
@@ -47,7 +57,7 @@ export function renderPlants(plants, modifierPlante, supprimerPlante) {
             supprimerPlante(plante.id);
         });
         actions.append(modifierBtn, supprimerBtn);
-        card.append(image, nom, nomScientific, categorie, expo, arrosage, quantite, prix, actions);
+        card.append(image, nom, nomScientific, categorie, expo, arrosage, quantite, prix, badgeStock, actions);
         listePlantes.appendChild(card);
     });
 } 
