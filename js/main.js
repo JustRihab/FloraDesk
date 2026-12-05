@@ -33,10 +33,16 @@ const recherchePlante = document.getElementById("recherche-plante");
 const filtreCategorie = document.getElementById("filtre-categorie");
 const triPlantes = document.getElementById("tri-plantes");
 const messageVide = document.getElementById("message-vide");
+const messageErreurChargement = document.getElementById("message-erreur-chargement");
 
-function afficherPlantes(plants) {
-    renderPlants(plants, modifierPlante, supprimerPlante);
+function afficherPlantes(resultat) {
+    renderPlants(resultat, modifierPlante, supprimerPlante);
     if (plants.length === 0) {
+        messageVide.textContent = "Aucune plante disponible.";
+        messageVide.classList.remove("hidden");
+    }
+    else if (resultat.length === 0) {
+        messageVide.textContent = "Aucun résultat trouvé.";
         messageVide.classList.remove("hidden");
     }
     else {
@@ -45,7 +51,7 @@ function afficherPlantes(plants) {
 }
 
 function filtrerEtTrierPlantes() {
-    const texte = recherchePlante.value.toLowerCase();
+    const texte = recherchePlante.value.trim().toLowerCase();
     const categorie = filtreCategorie.value;
     const tri = triPlantes.value;
     let resultat = plants.filter(plante => {
@@ -103,13 +109,17 @@ function supprimerPlante(id) {
 async function chargerPlantes() {
     try {
         const response =  await fetch("./plants.json");
+        if (!response.ok) {
+            throw new Error("Impossible de charger le fichier plants.json.");
+        }
         const data = await response.json();
         plants = data.plants;
         renderDashboard(plants);
         filtrerEtTrierPlantes();
     }
     catch (error){
-        console.log(error);
+        messageErreurChargement.textContent = "Erreur lors du chargement des plantes. Veuillez réessayer.";
+        messageErreurChargement.classList.remove("hidden");
     }
 }
 chargerPlantes();
