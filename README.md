@@ -31,10 +31,6 @@ L'application permet de gérer facilement un inventaire de plantes et de consult
 2. Ouvrir le dossier du projet.
 3. Lancer `index.html` avec Live Server.
 
-## 📸 Aperçu de l'application
-
-[📸 Voir les captures d'écran](./Images)
-
 ## 👩‍💻 Réalisé par
 
 Projet individuel — YouCode Nador, 2026.
