@@ -302,3 +302,15 @@ btnRechercherMeteo.addEventListener("click", async () => {
 recherchePlante.addEventListener("input", filtrerEtTrierPlantes);
 filtreCategorie.addEventListener("change", filtrerEtTrierPlantes);
 triPlantes.addEventListener("change", filtrerEtTrierPlantes);
+
+//garder les prix > 50 
+const arr = [];
+plants.forEach(pl => pl.price > 50 {
+   return arr.push(pl);
+})
+
+arr.forEach(function render(plante) {
+    const pl = document.createElement("div");
+    const nom ;
+    
+});

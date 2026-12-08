@@ -16,7 +16,7 @@ export function renderPlants(plants, modifierPlante, supprimerPlante) {
         const modifierBtn = document.createElement("button");
         const supprimerBtn = document.createElement("button");
         const badgeStock = document.createElement("p");
-        card.className = "bg-[#F4F3E9] rounded-2xl shadow-sm m-4 p-4 hover:shadow-md transition flex flex-col h-full";
+        card.className = "card-plant bg-[#F4F3E9] rounded-2xl shadow-sm m-4 p-4 hover:shadow-md transition flex flex-col h-full";
         image.src = plante.image;
         image.className = "rounded-2xl w-full h-48 object-cover";
         image.alt = plante.name;
@@ -61,3 +61,5 @@ export function renderPlants(plants, modifierPlante, supprimerPlante) {
         listePlantes.appendChild(card);
     });
 } 
+
+
